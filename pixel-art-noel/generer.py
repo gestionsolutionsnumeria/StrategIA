@@ -12,6 +12,7 @@ COLORS = {
     'K': ('#222222', 'Noir'),
     'B': ('#BFD7EA', 'Bleu pâle'),
     'P': ('#F4A6C0', 'Rose'),
+    'W': ('#FFFFFF', 'Blanc (glaçage)'),
 }
 
 
@@ -51,6 +52,27 @@ DESIGNS = [
         "GGGRGGGGGGGRGGG",
         "......NNN......",
         "......NNN......",
+    ]),
+    ("Le bonhomme en pain d'épices", [
+        ".....NNNNN.....",
+        "....NNNNNNN....",
+        "....NKNNNKN....",
+        "....NNNNNNN....",
+        "....NWNNNWN....",
+        ".....NWWWN.....",
+        "......NNN......",
+        ".NNNNNNNNNNNNN.",
+        "NNNNNNNNNNNNNNN",
+        "NWNNNNNRNNNNNWN",
+        "NNNNNNNNNNNNNNN",
+        ".NN.NNNNNNN.NN.",
+        "....NNNGNNN....",
+        "....NNNNNNN....",
+        "....NNNRNNN....",
+        "...NNNN.NNNN...",
+        "..NNNN...NNNN..",
+        "..NWNN...NNWN..",
+        "..NNN.....NNN..",
     ]),
     ("Le bonhomme de neige", [
         ".....KKKKK.....",
@@ -224,7 +246,7 @@ def draw_page(c, title, subtitle, grid, filled, used):
 def main(path):
     c = canvas.Canvas(path, pagesize=letter)
     c.setTitle("Pixel art de Noël - modèles et grilles")
-    for i, (title, grid) in enumerate(DESIGNS, 1):
+    for i, (title, grid) in enumerate(DESIGNS[:2], 1):
         assert all(len(r) == len(grid[0]) for r in grid), title
         used = set(''.join(grid)) - {'.'}
         draw_page(c, f"{i}. {title}", "Modèle", grid, True, used)
